@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { Inter, Fira_Code } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const firaCode = Fira_Code({
+  subsets: ["latin"],
+  variable: "--font-fira",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Alex Kumar | Full-Stack Developer",
+  description:
+    "Full-Stack Software Developer specializing in React, React Native, Node.js, NestJS, Next.js, Express, Prisma, MongoDB, and PostgreSQL. Building scalable web & mobile apps.",
+  keywords: [
+    "Full-Stack Developer",
+    "React",
+    "Next.js",
+    "NestJS",
+    "Node.js",
+    "React Native",
+    "TypeScript",
+    "PostgreSQL",
+    "MongoDB",
+    "Prisma",
+  ],
+  authors: [{ name: "Alex Kumar" }],
+  openGraph: {
+    title: "Alex Kumar | Full-Stack Developer",
+    description: "Building scalable web & mobile apps with modern tech stacks.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`${inter.variable} ${firaCode.variable}`}>
+      <body className="antialiased">{children}</body>
+    </html>
+  );
+}
