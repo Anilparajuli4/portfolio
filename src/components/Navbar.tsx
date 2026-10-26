@@ -1,10 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
-import Link from "next/link";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
+  { label: "About", href: "#home" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
@@ -18,10 +16,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 30);
-
-      const sections = navLinks.map((l) => l.href.replace("#", ""));
-      for (const id of [...sections].reverse()) {
+      setScrolled(window.scrollY > 20);
+      const ids = ["home", "skills", "projects", "experience", "contact"];
+      for (const id of [...ids].reverse()) {
         const el = document.getElementById(id);
         if (el && window.scrollY >= el.offsetTop - 120) {
           setActive(id);
@@ -33,52 +30,47 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
+  const go = (href: string) => {
     setMenuOpen(false);
-    const id = href.replace("#", "");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const target = href.replace("#", "");
+    document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-[#050814]/90 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/20"
-          : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+        scrolled ? "bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E5E7EB]/80" : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 max-w-[1200px]">
-        <div className="flex items-center justify-between h-[72px]">
-          {/* Logo */}
+      <div className="container">
+        <div className="flex items-center justify-between h-[68px]">
+
+          {/* Logo </> */}
           <a
             href="#home"
-            onClick={(e) => { e.preventDefault(); handleNavClick("#home"); }}
-            className="font-mono text-xl font-bold text-white tracking-tight select-none"
+            onClick={(e) => { e.preventDefault(); go("#home"); }}
+            className="flex items-center gap-1 font-mono text-xl font-black text-[#111827] select-none hover:opacity-85 transition-opacity"
+            aria-label="Anil Parajuli Home"
           >
-            <span className="text-[#6c63ff]">&lt;</span>
-            Dev
-            <span className="text-[#00d4ff]">/</span>
-            <span className="text-[#6c63ff]">&gt;</span>
+            <span className="text-[#1B4D3E] font-extrabold">&lt;/&gt;</span>
           </a>
 
-          {/* Desktop Links */}
-          <ul className="hidden md:flex items-center gap-1">
+          {/* Center Navigation Links */}
+          <ul className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => {
               const id = link.href.replace("#", "");
+              const isSelected = active === id;
               return (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                    className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
-                      active === id
-                        ? "text-[#6c63ff]"
-                        : "text-[#8892a4] hover:text-white"
+                    onClick={(e) => { e.preventDefault(); go(link.href); }}
+                    className={`text-sm font-medium transition-colors ${
+                      isSelected
+                        ? "text-[#1B4D3E] font-semibold"
+                        : "text-[#4B5563] hover:text-[#111827]"
                     }`}
                   >
-                    {active === id && (
-                      <span className="absolute inset-0 bg-[#6c63ff]/10 rounded-lg" />
-                    )}
                     {link.label}
                   </a>
                 </li>
@@ -86,57 +78,50 @@ export default function Navbar() {
             })}
           </ul>
 
-          {/* CTA */}
-          <a
-            href="#contact"
-            onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); }}
-            className="hidden md:flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-full bg-gradient-to-r from-[#6c63ff] to-[#00d4ff] text-white hover:opacity-90 hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300"
-          >
-            Hire Me
-          </a>
+          {/* Right Badge: Available for work */}
+          <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E5E7EB] bg-white text-xs font-medium text-[#111827] shadow-2xs">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22C55E] opacity-50" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22C55E]" />
+            </span>
+            Available for work
+          </div>
 
-          {/* Hamburger */}
+          {/* Mobile hamburger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex flex-col gap-[5px] p-2"
-            aria-label="Toggle menu"
+            className="md:hidden p-2 rounded-lg text-[#111827] hover:bg-black/5"
+            aria-label="Toggle navigation menu"
           >
-            <span className={`block h-0.5 w-6 bg-white transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-[7px]" : ""}`} />
-            <span className={`block h-0.5 w-6 bg-white transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
-            <span className={`block h-0.5 w-6 bg-white transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-[7px]" : ""}`} />
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              {menuOpen
+                ? <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                : <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              }
+            </svg>
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          menuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
-        } bg-[#0d1117]/95 backdrop-blur-xl border-t border-white/5`}
-      >
-        <ul className="flex flex-col gap-1 p-4">
+      {/* Mobile Drawer */}
+      {menuOpen && (
+        <div className="md:hidden bg-[#FAF8F5] border-b border-[#E5E7EB] px-6 py-4 flex flex-col gap-3 shadow-md">
           {navLinks.map((link) => (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                className="block px-4 py-3 text-sm font-medium text-[#8892a4] hover:text-white hover:bg-white/5 rounded-lg transition-all"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-          <li className="pt-2">
             <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); handleNavClick("#contact"); }}
-              className="block text-center px-4 py-3 text-sm font-semibold rounded-full bg-gradient-to-r from-[#6c63ff] to-[#00d4ff] text-white"
+              key={link.label}
+              href={link.href}
+              onClick={(e) => { e.preventDefault(); go(link.href); }}
+              className="text-sm font-medium text-[#111827] py-1.5"
             >
-              Hire Me
+              {link.label}
             </a>
-          </li>
-        </ul>
-      </div>
+          ))}
+          <div className="pt-2 border-t border-[#E5E7EB] flex items-center gap-2 text-xs font-medium text-[#111827]">
+            <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+            Available for work
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

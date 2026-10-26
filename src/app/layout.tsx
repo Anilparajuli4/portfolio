@@ -15,7 +15,7 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Kumar | Full-Stack Developer",
+  title: "Anil Parajuli | Full-Stack Developer",
   description:
     "Full-Stack Software Developer specializing in React, React Native, Node.js, NestJS, Next.js, Express, Prisma, MongoDB, and PostgreSQL. Building scalable web & mobile apps.",
   keywords: [
@@ -29,12 +29,26 @@ export const metadata: Metadata = {
     "PostgreSQL",
     "MongoDB",
     "Prisma",
+    "Kathmandu",
+    "Nepal",
+    "Software Engineer",
   ],
-  authors: [{ name: "Alex Kumar" }],
+  authors: [{ name: "Anil Parajuli" }],
+  creator: "Anil Parajuli",
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Alex Kumar | Full-Stack Developer",
+    title: "Anil Parajuli | Full-Stack Developer",
     description: "Building scalable web & mobile apps with modern tech stacks.",
     type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Anil Parajuli | Full-Stack Developer",
+    description: "Building scalable web & mobile apps with modern tech stacks.",
   },
 };
 
