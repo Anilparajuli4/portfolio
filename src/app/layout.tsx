@@ -50,6 +50,13 @@ export const metadata: Metadata = {
     title: "Anil Parajuli | Full-Stack Developer",
     description: "Building scalable web & mobile apps with modern tech stacks.",
   },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
