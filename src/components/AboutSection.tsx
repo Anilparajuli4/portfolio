@@ -44,10 +44,10 @@ export default function AboutSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Text */}
           <div className="reveal flex flex-col gap-5">
-            <p className="text-[#6B665E] text-base leading-relaxed">
+            <p className="text-[#5A6360] text-base leading-relaxed">
               I&apos;m a <span className="text-[#222222] font-semibold">Full-Stack Developer</span> with 3+ years of experience building and shipping reliable web and mobile applications from concept to production.
             </p>
-            <p className="text-[#6B665E] text-base leading-relaxed">
+            <p className="text-[#5A6360] text-base leading-relaxed">
               My core focus is full-lifecycle product delivery: architecting performant REST APIs, designing normalized relational schemas, and engineering responsive, accessible user interfaces with clean state management.
             </p>
 
@@ -84,7 +84,7 @@ export default function AboutSection() {
                   {s.icon}
                 </span>
                 <h3 className="text-[#222222] text-sm font-semibold mt-1">{s.title}</h3>
-                <p className="text-xs text-[#6B665E] leading-relaxed">{s.desc}</p>
+                <p className="text-xs text-[#5A6360] leading-relaxed">{s.desc}</p>
               </div>
             ))}
           </div>

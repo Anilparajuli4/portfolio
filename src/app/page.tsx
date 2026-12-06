@@ -5,22 +5,30 @@ import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import TestimonialAndContactSection from "@/components/TestimonialAndContactSection";
 import Footer from "@/components/Footer";
-
-export const metadata = {
-  title: "Anil Parajuli — Full-Stack Web Developer",
-  description:
-    "I build high-performance web applications that solve real-world problems and deliver great user experiences.",
-};
+import ScrollObserver from "@/components/ScrollObserver";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#FAF8F5] text-[#111827]">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-[#FAF8F5] dark:bg-[#0B1914] text-[#111827] dark:text-[#F0FDF4] transition-colors duration-200 outline-none"
+    >
       <Navbar />
+      <ScrollObserver />
       <HeroSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <TestimonialAndContactSection />
+      <div className="reveal">
+        <SkillsSection />
+      </div>
+      <div className="reveal">
+        <ProjectsSection />
+      </div>
+      <div className="reveal">
+        <ExperienceSection />
+      </div>
+      <div className="reveal">
+        <TestimonialAndContactSection />
+      </div>
       <Footer />
     </main>
   );

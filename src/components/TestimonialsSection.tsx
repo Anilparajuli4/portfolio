@@ -93,7 +93,7 @@ export default function TestimonialsSection() {
               </div>
               <div>
                 <p className="text-[#222222] font-semibold text-sm leading-snug">{current.name}</p>
-                <p className="text-xs text-[#6B665E] leading-normal">{current.role}</p>
+                <p className="text-xs text-[#5A6360] leading-normal">{current.role}</p>
               </div>
             </div>
           </div>

@@ -127,7 +127,7 @@ export default function ContactSection() {
           <h2 className="text-3xl sm:text-4xl font-bold text-[#222222]">
             Let&apos;s start a conversation
           </h2>
-          <p className="text-[#6B665E] mt-3 max-w-lg mx-auto text-base leading-relaxed">
+          <p className="text-[#5A6360] mt-3 max-w-lg mx-auto text-base leading-relaxed">
             Have an upcoming project, open role, or architecture inquiry? I respond to all inquiries within 24 hours.
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function ContactSection() {
                   {item.icon}
                 </div>
                 <div>
-                  <p className="text-xs text-[#6B665E] font-mono mb-0.5">{item.label}</p>
+                  <p className="text-xs text-[#5A6360] font-mono mb-0.5">{item.label}</p>
                   {item.href ? (
                     <a href={item.href} className="text-sm text-[#222222] hover:text-[#2F5D50] transition-colors font-medium">
                       {item.value}
@@ -161,7 +161,7 @@ export default function ContactSection() {
                 </svg>
               </div>
               <div>
-                <p className="text-xs text-[#6B665E] font-mono mb-0.5">Current Status</p>
+                <p className="text-xs text-[#5A6360] font-mono mb-0.5">Current Status</p>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#2F5D50]" />
                   <span className="text-sm text-[#222222] font-medium">Available for select projects</span>
@@ -176,7 +176,7 @@ export default function ContactSection() {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-[#D9D3C7] bg-white text-[#6B665E] hover:text-[#2F5D50] hover:border-[#2F5D50] hover:bg-[#2F5D50]/4 transition-all text-xs font-medium"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-[#D9D3C7] bg-white text-[#5A6360] hover:text-[#2F5D50] hover:border-[#2F5D50] hover:bg-[#2F5D50]/4 transition-all text-xs font-medium"
                 >
                   {s.icon}
                   <span>{s.label}</span>
@@ -267,6 +267,8 @@ export default function ContactSection() {
                 </>
               )}
               {status === "sent" && "✓ Message delivered. I will reply shortly."}
+              {status === "error" && (errorMessage || "Failed to send message. Please try again.")}
+              {status === "needs_activation" && (errorMessage || "Form requires one-time activation. Check inbox.")}
             </button>
           </form>
         </div>
